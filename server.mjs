@@ -104,7 +104,7 @@ function cleanMessages(input) {
     const content = typeof m.content === "string" ? m.content.trim().slice(0, 6000) : "";
     if (!role || !content) continue;
     const prev = out[out.length - 1];
-    if (prev && prev.role === role) prev.content += "\\n\\n" + content;
+    if (prev && prev.role === role) prev.content += "\n\n" + content;
     else out.push({ role, content });
   }
   return out;
@@ -205,59 +205,59 @@ async function callFreebuff(messages) {
 // It gives short, plain-English guidance about risk and the app.
 const BUILTIN_RULES = [
   {
-    match: /stop ?loss|sl\\b/i,
+    match: /stop ?loss|sl\b/i,
     reply:
-      "A Stop Loss is a price where your trade closes by itself to cap the loss.\\n\\nSet it before you enter. For a BUY, put it below the entry. For a SELL, put it above the entry. Size the trade so the distance to the stop costs no more than 1% of your account.\\n\\nIn this app, an order without a Stop Loss is blocked.",
+      "A Stop Loss is a price where your trade closes by itself to cap the loss.\n\nSet it before you enter. For a BUY, put it below the entry. For a SELL, put it above the entry. Size the trade so the distance to the stop costs no more than 1% of your account.\n\nIn this app, an order without a Stop Loss is blocked.",
   },
   {
     match: /how much|position siz|lot size|risk(ing)? per trade/i,
     reply:
-      "A safe starting rule is 1% risk per trade.\\n\\n1. Pick the stop distance in pips.\\n2. Find the pip value for your lot size.\\n3. Divide the money you accept to lose by that pip cost.\\n\\nThe Trade Terminal does this for you: set the stop, then tap Use auto. The app caps the lot size and blocks a trade above your risk limit.",
+      "A safe starting rule is 1% risk per trade.\n\n1. Pick the stop distance in pips.\n2. Find the pip value for your lot size.\n3. Divide the money you accept to lose by that pip cost.\n\nThe Trade Terminal does this for you: set the stop, then tap Use auto. The app caps the lot size and blocks a trade above your risk limit.",
   },
   {
     match: /rsi/i,
     reply:
-      "RSI is a 0 to 100 reading of recent price strength.\\n\\nAbove 70 often means the market is stretched up. Below 30 often means it is stretched down. RSI does not predict the next move. Use it with the trend, the session time and a Stop Loss.",
+      "RSI is a 0 to 100 reading of recent price strength.\n\nAbove 70 often means the market is stretched up. Below 30 often means it is stretched down. RSI does not predict the next move. Use it with the trend, the session time and a Stop Loss.",
   },
   {
     match: /leverage|margin/i,
     reply:
-      "Leverage lets you open a bigger trade than your balance. It multiplies profit and loss in the same way.\\n\\nKeep leverage low and keep the money at risk per trade small. The Risk and Control page has a leverage guide and a lot cap.",
+      "Leverage lets you open a bigger trade than your balance. It multiplies profit and loss in the same way.\n\nKeep leverage low and keep the money at risk per trade small. The Risk and Control page has a leverage guide and a lot cap.",
   },
   {
     match: /drawdown|daily (loss|cap)|limit/i,
     reply:
-      "Your limits are in Risk and Control: risk per trade, daily loss cap, weekly cap, max drawdown, max open positions, lot cap and minimum reward-to-risk.\\n\\nThe app checks each order against them. When the daily loss cap is hit, new orders stop until the next day.",
+      "Your limits are in Risk and Control: risk per trade, daily loss cap, weekly cap, max drawdown, max open positions, lot cap and minimum reward-to-risk.\n\nThe app checks each order against them. When the daily loss cap is hit, new orders stop until the next day.",
   },
   {
     match: /pending|limit order|stop order/i,
     reply:
-      "A pending order waits for price to reach a level you set. A limit order waits for a better price. A stop order waits for a breakout price.\\n\\nBoth still need a Stop Loss. You can cancel a pending order in the Trade Terminal.",
+      "A pending order waits for price to reach a level you set. A limit order waits for a better price. A stop order waits for a breakout price.\n\nBoth still need a Stop Loss. You can cancel a pending order in the Trade Terminal.",
   },
   {
     match: /strateg|backtest/i,
     reply:
-      "Open Strategy Lab. Pick a market and one entry rule. Set risk and reward-to-risk, then run the backtest. You get trades, win rate, profit factor and drawdown on simulated data.\\n\\nA good simulated result is not a promise. Test small and keep your stop.",
+      "Open Strategy Lab. Pick a market and one entry rule. Set risk and reward-to-risk, then run the backtest. You get trades, win rate, profit factor and drawdown on simulated data.\n\nA good simulated result is not a promise. Test small and keep your stop.",
   },
   {
     match: /music|track|beat/i,
     reply:
-      "Open AI Music Studio. Pick one of the 19 presets, set the volume and press Play. Tap Save to library to keep the preset with its settings.\\n\\nThe sound is made in your browser. No file is downloaded and no account is needed.",
+      "Open AI Music Studio. Pick one of the 19 presets, set the volume and press Play. Tap Save to library to keep the preset with its settings.\n\nThe sound is made in your browser. No file is downloaded and no account is needed.",
   },
   {
     match: /video|storyboard/i,
     reply:
-      "Use Video Storyboard to plan the shots and export the script. Use AI Video to make a short vertical video from text lines. It records on your device as a webm file.\\n\\nKeep it under 10 seconds on a phone so memory stays low.",
+      "Use Video Storyboard to plan the shots and export the script. Use AI Video to make a short vertical video from text lines. It records on your device as a webm file.\n\nKeep it under 10 seconds on a phone so memory stays low.",
   },
   {
     match: /website|builder|host|deploy/i,
     reply:
-      "App and Website Builder makes a one-file page. Fill the fields, watch the preview, then download the HTML.\\n\\nDeploy and Host gives you the free host steps. This app cannot publish to the internet by itself.",
+      "App and Website Builder makes a one-file page. Fill the fields, watch the preview, then download the HTML.\n\nDeploy and Host gives you the free host steps. This app cannot publish to the internet by itself.",
   },
   {
     match: /who are you|what can you do|help/i,
     reply:
-      "I am NEXA, the assistant inside ONYE OBODO. I can explain risk, Stop Loss, position size, RSI, the trading pages and the media studios.\\n\\nI do not predict prices and I do not give financial advice. All trading here is a demo with virtual money.",
+      "I am NEXA, the assistant inside ONYE OBODO. I can explain risk, Stop Loss, position size, RSI, the trading pages and the media studios.\n\nI do not predict prices and I do not give financial advice. All trading here is a demo with virtual money.",
   },
 ];
 
@@ -271,7 +271,7 @@ function builtinReply(messages, context = "") {
       context,
       "",
       "Keep every new trade inside these limits. If the daily cap is reached, wait until the next day. This is a demo account, and this is not financial advice.",
-    ].join("\\n");
+    ].join("\n");
   }
   for (const rule of BUILTIN_RULES) {
     if (rule.match.test(q)) return rule.reply;
@@ -285,7 +285,7 @@ function builtinReply(messages, context = "") {
     "- How does the daily loss cap work?",
     "",
     "This answer comes from the built-in engine. Prices in this app are simulated, and this is not financial advice.",
-  ].join("\\n");
+  ].join("\n");
 }
 
 async function listGoogleModels(key) {
@@ -302,7 +302,7 @@ async function listGoogleModels(key) {
     throw fail(message, res.status);
   }
   const list = Array.isArray(data && data.models) ? data.models : [];
-  return list.map((m) => String((m && m.name) || "").replace(/^models\\//, ""));
+  return list.map((m) => String((m && m.name) || "").replace(/^models\//, ""));
 }
 
 async function serveStatic(req, res, pathname) {
@@ -311,7 +311,7 @@ async function serveStatic(req, res, pathname) {
     res.end("Not found");
     return;
   }
-  const safe = normalize(pathname).replace(/^(\\.\\.[/\\\\])+/, "");
+  const safe = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
   let file = join(SERVE_DIR, safe === "/" ? "index.html" : safe);
   let body;
   try {
@@ -348,7 +348,7 @@ const server = createServer(async (req, res) => {
       const raw = await readBody(req);
       const parsed = JSON.parse(raw || "{}");
       const key = typeof parsed.key === "string" ? parsed.key.trim() : "";
-      if (key.length < 20 || /\\s/.test(key)) {
+      if (key.length < 20 || /\s/.test(key)) {
         sendJson(res, 400, { error: "That is not a full key. Paste the whole key with no spaces." });
         return;
       }
@@ -402,7 +402,7 @@ const server = createServer(async (req, res) => {
       } catch (e) {
         const reason = e && e.message ? e.message : "The AI engine did not answer.";
         sendJson(res, 200, {
-          reply: `${builtinReply(messages, context)}\\n\\n(The AI engine did not answer: ${reason} So the built-in engine answered.)`,
+          reply: `${builtinReply(messages, context)}\n\n(The AI engine did not answer: ${reason} So the built-in engine answered.)`,
           model: "built-in rule engine",
           provider: "built-in",
         });
