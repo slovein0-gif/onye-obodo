@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: onye-obodo
+    runtime: node
+    plan: free
+    buildCommand: cat source.b64.a source.b64.b | base64 -d > source.tar.gz && node tools/unpack.mjs && npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/nexa/status
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: GEMINI_API_KEY
+        sync: false
