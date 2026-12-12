@@ -3,7 +3,7 @@ services:
     name: onye-obodo
     runtime: node
     plan: free
-    buildCommand: cat source.b64.a source.b64.b | base64 -d > source.tar.gz && node tools/unpack.mjs && npm ci && npm run build
+    buildCommand: npm install && npm run build
     startCommand: npm start
     healthCheckPath: /api/nexa/status
     envVars:
